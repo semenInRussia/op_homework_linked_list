@@ -2,6 +2,7 @@ using System;
 
 namespace Program
 {
+
     /// <summary>
     /// Односвязный список с элементами обобщённого типа.
     /// 
@@ -12,21 +13,16 @@ namespace Program
     /// - LinkedList<string> — список строк
     /// - LinkedList<MyClass> — список объектов пользовательского класса
     /// </summary>
-    public class LinkedList<T>
+    public class LinkedList<T>()
     {
         // Внутренний узел списка
-        private class Node
+        private class Node(T value)
         {
-            public T Value { get; set; }
-            public Node? Next { get; set; }
-
-            public Node(T value)
-            {
-                Value = value;
-                Next = null;
-            }
+            public T Value { get; set; } = value;
+            public Node? Next { get; set; } = null;
         }
 
+        public int size = 0;
         private Node? head;
 
         /// <summary>
@@ -36,7 +32,18 @@ namespace Program
         /// </summary>
         public void Add(T item)
         {
-            throw new NotImplementedException("implement me");
+            size++;
+            if (head == null)
+            {
+                head = new Node(item);
+                return;
+            }
+            Node x = head;
+            while (x.Next != null)
+            {
+                x = x.Next;
+            }
+            x.Next = new Node(item);
         }
 
         /// <summary>
@@ -46,7 +53,27 @@ namespace Program
         /// </summary>
         public bool Remove(T item)
         {
-            throw new NotImplementedException("implement me");
+            Node? prv = null;
+            Node? x = head;
+            while (x != null)
+            {
+                if (x.Value!.Equals(item))
+                {
+                    --size;
+                    if (prv == null)
+                    {
+                        head = x.Next;
+                    }
+                    else
+                    {
+                        prv.Next = x.Next;
+                    }
+                    return true;
+                }
+                prv = x;
+                x = x.Next;
+            }
+            return false;
         }
 
         /// <summary>
@@ -56,7 +83,16 @@ namespace Program
         /// </summary>
         public T Get(int index)
         {
-            throw new NotImplementedException("implement me");
+            if (index >= size || index < 0)
+            {
+                throw new ArgumentOutOfRangeException();
+            }
+            Node x = head!;
+            for (int k = 0; k < index; k++)
+            {
+                x = x.Next!;
+            }
+            return x.Value;
         }
 
         /// <summary>
@@ -66,7 +102,7 @@ namespace Program
         /// </summary>
         public int Count()
         {
-            throw new NotImplementedException("implement me");
+            return size;
         }
 
         /// <summary>
@@ -75,7 +111,8 @@ namespace Program
         /// </summary>
         public void Clear()
         {
-            throw new NotImplementedException("implement me");
+            head = null;
+            size = 0;
         }
     }
 }
