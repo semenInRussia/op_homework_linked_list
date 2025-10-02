@@ -57,17 +57,16 @@ namespace Program
             Node? x = head;
             while (x != null)
             {
-                if (x.Value!.Equals(item))
+                if (x!.Value!.Equals(item) && prv == null)
                 {
                     --size;
-                    if (prv == null)
-                    {
-                        head = x.Next;
-                    }
-                    else
-                    {
-                        prv.Next = x.Next;
-                    }
+                    head = head.Next;
+                    return true;
+                }
+                if (x!.Value.Equals(item) && prv != null)
+                {
+                    --size;
+                    prv.Next = x.Next;
                     return true;
                 }
                 prv = x;
