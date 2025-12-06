@@ -2,7 +2,6 @@ using System;
 
 namespace Program
 {
-
     /// <summary>
     /// Односвязный список с элементами обобщённого типа.
     /// 
@@ -13,7 +12,7 @@ namespace Program
     /// - LinkedList<string> — список строк
     /// - LinkedList<MyClass> — список объектов пользовательского класса
     /// </summary>
-    public class LinkedList<T>()
+    public class MyLinkedList<T>()
     {
         // Внутренний узел списка
         private class Node(T value)

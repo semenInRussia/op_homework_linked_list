@@ -6,12 +6,12 @@ namespace Program.Tests
     [TestFixture]
     public class LinkedListTests
     {
-        private LinkedList<int> list;
+        private MyLinkedList<int> list;
 
         [SetUp]
         public void Setup()
         {
-            list = new LinkedList<int>();
+            list = new MyLinkedList<int>();
         }
 
         [Test]
