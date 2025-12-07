@@ -103,14 +103,17 @@ public class MyLinkedList<T> : IList<T>, IComparable, ICloneable
 
     public bool Contains(T item) => IndexOf(item) >= 0;
 
-    public void CopyTo(T[] array, int arrayIndex)
+    public void CopyTo(T[] array, int index)
     {
         ArgumentNullException.ThrowIfNull(array);
-        ArgumentOutOfRangeException.ThrowIfNegative(arrayIndex);
-        if (array.Length - arrayIndex < count) throw new ArgumentException("Array is so little!");
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        if (array.Length - index < count)
+            throw new ArgumentException(
+                "Destination array is not long enough to fit the source collection starting at the specified index.",
+                nameof(index));
 
         for (var cur = head; cur is not null; cur = cur.Next)
-            array[arrayIndex++] = cur.Value;
+            array[index++] = cur.Value;
     }
 
     public void Clear()
@@ -177,41 +180,38 @@ public class MyLinkedList<T> : IList<T>, IComparable, ICloneable
     {
         if (obj is null) return 1;
         if (obj is not MyLinkedList<T> other)
-            throw new ArgumentException("Object is not MyLinkedList<T>");
+            throw new ArgumentException("Object is not a MyLinkedList<T>", nameof(obj));
 
         return count.CompareTo(other.count);
     }
 
-    public object Clone()
-    {
-        return new MyLinkedList<T>(this);
-    }
+    public object Clone() => new MyLinkedList<T>(this);
 
     public void Sort(IComparer<T>? comparer = null)
     {
         comparer ??= Comparer<T>.Default;
         if (count <= 1) return;
 
-        head = MyLinkedList<T>.MergeSort(head!, comparer);
+        head = MergeSort(head!, comparer);
 
         tail = head;
         while (tail!.Next is not null)
             tail = tail.Next;
     }
 
-    private static Node MergeSort(Node node, IComparer<T> comparer)
+    private Node MergeSort(Node node, IComparer<T> comparer)
     {
         if (node.Next is null) return node;
 
-        var mid = MyLinkedList<T>.GetMid(node);
+        var mid = GetMid(node);
         var right = mid.Next;
         mid.Next = null;
         right?.Prev = null;
 
-        var left = MyLinkedList<T>.MergeSort(node, comparer);
-        var rightSorted = MyLinkedList<T>.MergeSort(right!, comparer);
+        var left = MergeSort(node, comparer);
+        var rightSorted = MergeSort(right!, comparer);
 
-        return MyLinkedList<T>.Merge(left, rightSorted, comparer);
+        return Merge(left, rightSorted, comparer);
     }
 
     private static Node GetMid(Node node)
