@@ -1,23 +1,45 @@
 using LinkedList;
 
-var std = Tests.Test(new List<int>());
-var mine = Tests.Test(new MyLinkedList<int>());
-Console.WriteLine("Тесты идентичны: " + (std == mine)); // → true
+internal class Program
+{
+  private class MutableInt
+  {
+    public int Value;
+  }
 
-Console.WriteLine("\n--- Демонстрация интерфейсов ---");
+  private static void Main(string[] args)
+  {
+    static int id(int x) => x;
 
-var a = new MyLinkedList<int> { 1, 2, 3 };
-var b = new MyLinkedList<int> { 4, 5 };
-Console.WriteLine($"a.CompareTo(b) = {a.CompareTo(b)}"); // 1
+    var std = Tests.Test(new List<int>(), id);
+    var mine = Tests.Test(new MyLinkedList<int>(), id);
+    Console.WriteLine("Тесты идентичны: " + (std == mine));
 
-var clone = (MyLinkedList<int>)a.Clone();
-clone.Add(999);
-Console.WriteLine($"orig count={a.Count} clone count={clone.Count}"); // 3 and 4
-Console.WriteLine("Клоны независимы — ссылки на узлы не пересекаются");
+    Console.WriteLine(mine);
 
-var unsorted = new MyLinkedList<int> { 5, 3, 8, 1, 9 };
-unsorted.Sort();
-Console.WriteLine("Sort() по возрастанию: " + string.Join(", ", unsorted));
+    Console.WriteLine("\n--- Демонстрация интерфейсов ---");
 
-unsorted.Sort(Comparer<int>.Create((x, y) => y.CompareTo(x)));
-Console.WriteLine("Sort(reverse): " + string.Join(", ", unsorted));
+    var a = new MyLinkedList<int> { 1, 2, 3 };
+    var b = new MyLinkedList<int> { 4, 5 };
+    Console.WriteLine($"a.CompareTo(b) = {a.CompareTo(b)}"); // 1
+    Console.WriteLine($"b.CompareTo(a) = {b.CompareTo(a)}"); // -1
+    Console.WriteLine($"a.CompareTo(null) = {a.CompareTo(null)}"); // 1
+
+    var clone = (MyLinkedList<int>)a.Clone();
+    clone.Add(999);
+    Console.WriteLine($"orig count={a.Count} clone count={clone.Count}");
+
+    var mutable = new MutableInt { Value = 42 };
+    var listRef = new MyLinkedList<MutableInt> { mutable };
+    var cloneRef = (MyLinkedList<MutableInt>)listRef.Clone();
+    cloneRef[0].Value = 999;
+    Console.WriteLine($"После изменения клона: orig[0].Value = {listRef[0].Value}");
+
+    var unsorted = new MyLinkedList<int> { 5, 3, 8, 1, 9 };
+    unsorted.Sort();
+    Console.WriteLine("Sort() по возрастанию: " + string.Join(", ", unsorted));
+
+    unsorted.Sort(Comparer<int>.Create((x, y) => y.CompareTo(x)));
+    Console.WriteLine("Sort(reverse): " + string.Join(", ", unsorted));
+  }
+}
