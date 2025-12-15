@@ -1,3 +1,4 @@
+using System.Reflection;
 using LinkedList;
 
 internal class Program
@@ -41,5 +42,22 @@ internal class Program
 
     unsorted.Sort(Comparer<int>.Create((x, y) => y.CompareTo(x)));
     Console.WriteLine("Sort(reverse): " + string.Join(", ", unsorted));
+
+    var unsorted_lists = new MyLinkedList<MyLinkedList<int>>
+    {
+      new () {1, 2, 3},
+      new () {2, 3},
+    };
+    unsorted_lists.Sort();
+    var sorted_lists = new MyLinkedList<MyLinkedList<int>>
+    {
+      new () {2, 3},
+      new () {1, 2, 3},
+    };
+    if (unsorted_lists != sorted_lists)
+    {
+      Console.WriteLine("Списки списков не сортируются");
+      Environment.Exit(1);
+    }
   }
 }
